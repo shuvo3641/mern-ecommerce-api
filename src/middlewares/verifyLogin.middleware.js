@@ -52,7 +52,7 @@ export const verifyLogin = async (req, res, next)=>{
                     res.cookie('JWT_ACCESS_TOKEN', newAccessToken, {
                         httpOnly: true,
                         secure: process.env.NODE_ENV === 'production',
-                        sameSite: 'strict',
+                        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
                         maxAge: 30 * 60 * 1000
                     })
 
@@ -90,7 +90,7 @@ export const verifyLogin = async (req, res, next)=>{
                 res.cookie('JWT_ACCESS_TOKEN', newAccessToken, {
                     httpOnly: true,
                     secure: process.env.NODE_ENV === 'production',
-                    sameSite: 'strict',
+                    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
                     maxAge: 30 * 60 * 1000
                 })
 

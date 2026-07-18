@@ -10,7 +10,6 @@ const router = express.Router();
 // GET contact settings
 router.get(
     "/",
-    verifyLogin,
     rateLimiter({ windowMs: 1 * 60 * 1000, max: 100 }),
     getContactSettings
 );

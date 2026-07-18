@@ -65,7 +65,7 @@ export const registerUser = async (req, res)=>{
         res.cookie('verify_token', verifyToken, {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
-            sameSite: 'strict',
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
             maxAge: 30 * 60 * 1000
         })
 
@@ -173,7 +173,7 @@ export const loginUserByEmail = async (req, res)=>{
         res.cookie('verify_token', verifyToken, {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
-            sameSite: 'strict',
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
             maxAge: 30 * 60 * 1000
         })
 
@@ -258,7 +258,7 @@ export const forgotPassword = async (req, res)=>{
         res.cookie('verify_token', verifyToken, {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
-            sameSite: 'strict',
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
             maxAge: 30 * 60 * 1000
         })
 
@@ -393,7 +393,7 @@ export const verifyOtp = async (req, res)=>{
             res.clearCookie('verify_token', {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',
-                sameSite: 'strict'
+                sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
             })
 
             // Reset User Auth Data
@@ -412,7 +412,7 @@ export const verifyOtp = async (req, res)=>{
             res.cookie('JWT_REFRESH_TOKEN', refreshToken, {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',
-                sameSite: 'strict',
+                sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
                 maxAge: decoded?.remember ?  30 * 24 * 60 * 60 * 1000 : undefined
             })
 
@@ -421,7 +421,7 @@ export const verifyOtp = async (req, res)=>{
             res.cookie('JWT_ACCESS_TOKEN', accessToken, {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',
-                sameSite: 'strict',
+                sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
                 maxAge: decoded?.remember ? 30 * 60 * 1000 : undefined
             })
 
@@ -429,7 +429,7 @@ export const verifyOtp = async (req, res)=>{
             res.clearCookie('verify_token', {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',
-                sameSite: 'strict'
+                sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
             })
 
             // Reset User Auth Data
@@ -448,7 +448,7 @@ export const verifyOtp = async (req, res)=>{
             res.cookie('reset_password_token', resetPasswordToken, {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',
-                sameSite: 'strict',
+                sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
                 maxAge: 30 * 60 * 1000
             })
 
@@ -456,7 +456,7 @@ export const verifyOtp = async (req, res)=>{
             res.clearCookie('verify_token', {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',
-                sameSite: 'strict'
+                sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
             })
 
             // Reset User Auth Data
@@ -544,7 +544,7 @@ export const resetPassword = async (req, res)=>{
         res.clearCookie('reset_password_token', {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
-            sameSite: 'strict'
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
         })
 
         return responseHandler(res, 200, 'Your password has been reset successfully. You can now login.')
@@ -687,7 +687,7 @@ export const loginByGoogle = async (req, res)=>{
         res.cookie('JWT_REFRESH_TOKEN', refreshToken, {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
-            sameSite: 'strict',
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
             maxAge: 30 * 24 * 60 * 60 * 1000
         })
 
@@ -696,7 +696,7 @@ export const loginByGoogle = async (req, res)=>{
         res.cookie('JWT_ACCESS_TOKEN', accessToken, {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
-            sameSite: 'strict',
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
             maxAge: 30 * 60 * 1000
         })
 
@@ -744,14 +744,14 @@ export const logoutUser = async (req, res)=>{
         res.clearCookie('JWT_ACCESS_TOKEN', {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
-            sameSite: 'strict'
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
         })
 
         // Remove Refresh Token
         res.clearCookie('JWT_REFRESH_TOKEN', {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
-            sameSite: 'strict'
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
         })
 
         return responseHandler(res, 200, 'Logged out successfully.')
