@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Refund Completed</title>
+</head>
+
+<body style="margin:0;padding:0;background:#f4f4f4;font-family:Arial">
+
+  <table width="100%" style="padding:20px">
+    <tr>
+      <td align="center">
+
+        <table width="600" style="background:#fff;border-radius:8px;overflow:hidden">
+
+          <!-- Header -->
+          <tr>
+            <td style="background:#10b981;color:#fff;text-align:center;padding:20px">
+              <h2 style="margin:0;">💰 Refund Completed</h2>
+              <p style="margin:5px 0 0;">Your payment has been successfully refunded</p>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:20px">
+
+              <h3>Hi {{name}},</h3>
+
+              <p>Good news 🎉 Your refund has been processed successfully.</p>
+
+              <table width="100%" style="margin-top:15px">
+                <tr>
+                  <td><b>Order ID:</b></td>
+                  <td>{{orderId}}</td>
+                </tr>
+                <tr>
+                  <td><b>Date:</b></td>
+                  <td>{{date}}</td>
+                </tr>
+                <tr>
+                  <td><b>Payment Method:</b></td>
+                  <td>{{paymentMethod}}</td>
+                </tr>
+                <tr>
+                  <td><b>Refund Status:</b></td>
+                  <td style="color:green;"><b>Completed</b></td>
+                </tr>
+              </table>
+
+              <hr>
+
+              <!-- Products -->
+              <h3>Refunded Items</h3>
+
+              <table width="100%" style="border-collapse:collapse">
+                <thead>
+                  <tr style="background:#f3f4f6">
+                    <th align="left" style="padding:10px">Product</th>
+                    <th align="center">Qty</th>
+                    <th align="right">Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {{products}}
+                </tbody>
+              </table>
+
+              <hr>
+
+              <p style="font-size:18px">
+                <b>Refund Amount:</b> {{currency}}{{total}}
+              </p>
+
+              <p style="color:#555">
+                💳 The refunded amount will appear in your original payment method within 3–7 business days.
+              </p>
+
+              <p style="margin-top:20px">
+                If you have any questions, feel free to contact our support team.
+              </p>
+
+              <p>Thank you ❤️</p>
+
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background:#f9fafb;text-align:center;padding:15px;font-size:12px">
+              © {{year}} {{site_name}}. All rights reserved.
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

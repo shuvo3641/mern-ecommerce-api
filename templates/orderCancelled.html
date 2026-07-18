@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Order Cancelled</title>
+</head>
+<body style="font-family:Arial;background:#f4f4f4;padding:20px">
+
+  <table width="100%" style="max-width:600px;margin:auto;background:#fff;border-radius:8px;overflow:hidden">
+
+    <tr>
+      <td style="background:#ef4444;color:#fff;text-align:center;padding:20px">
+        <h2 style="margin:0;">Order Cancelled ❌</h2>
+      </td>
+    </tr>
+
+    <tr>
+      <td style="padding:20px">
+
+        <h3>Hi {{name}},</h3>
+
+        <p>Your order has been <b style="color:red;">cancelled</b>.</p>
+
+        <p><b>Order ID:</b> {{orderId}}</p>
+        <p><b>Date:</b> {{date}}</p>
+        <p><b>Payment Method:</b> {{paymentMethod}}</p>
+        <p><b>Payment Status:</b> {{paymentStatus}}</p>
+
+        <hr>
+
+        <h3>Order Summary</h3>
+
+        <table width="100%">
+          <thead>
+            <tr>
+              <th align="left">Product</th>
+              <th align="center">Qty</th>
+              <th align="right">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{products}}
+          </tbody>
+        </table>
+
+        <hr>
+
+        <p style="font-size:18px;">
+          <b>Total:</b> {{currency}}{{total}}
+        </p>
+
+        <p style="margin-top:20px">
+          If payment was completed, refund status will be processed shortly.
+        </p>
+
+      </td>
+    </tr>
+
+    <tr>
+      <td style="text-align:center;padding:15px;background:#f9fafb;font-size:12px">
+        © {{year}} {{site_name}}. All rights reserved.
+      </td>
+    </tr>
+
+  </table>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Payment Successful</title>
+</head>
+<body style="margin:0; padding:0; background:#f4f6f8; font-family:Arial, sans-serif;">
+
+  <div style="max-width:650px; margin:30px auto; background:#ffffff; border-radius:10px; overflow:hidden; box-shadow:0 5px 20px rgba(0,0,0,0.05);">
+
+    <!-- Header -->
+    <div style="background:#111; color:#fff; padding:20px; text-align:center;">
+      <h2 style="margin:0;">{{site_name}}</h2>
+    </div>
+
+    <!-- Success Banner -->
+    <div style="text-align:center; padding:30px 20px;">
+      <h1 style="color:#28a745; margin-bottom:10px;">Payment Successful 🎉</h1>
+      <p style="color:#555;">Thank you for your purchase</p>
+    </div>
+
+    <!-- Greeting -->
+    <div style="padding:0 30px 20px;">
+      <p>Hi <strong>{{name}}</strong>,</p>
+      <p>Your payment has been successfully completed. Your order is now being processed.</p>
+    </div>
+
+    <!-- Order Info -->
+    <div style="background:#f9fafb; margin:0 30px; padding:20px; border-radius:8px;">
+      <table width="100%" style="font-size:14px;">
+        <tr>
+          <td><strong>Order ID:</strong></td>
+          <td align="right">#{{order_id}}</td>
+        </tr>
+        <tr>
+          <td><strong>Date:</strong></td>
+          <td align="right">{{date}}</td>
+        </tr>
+        <tr>
+          <td><strong>Payment Method:</strong></td>
+          <td align="right">{{payment_method}}</td>
+        </tr>
+        <tr>
+          <td><strong>Transaction ID:</strong></td>
+          <td align="right">{{transaction_id}}</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Products -->
+    <div style="padding:25px 30px;">
+      <h3 style="margin-bottom:10px;">Order Details</h3>
+      {{products}}
+    </div>
+
+
+    <!-- Pricing -->
+    <div style="padding:0 30px 20px;">
+      <table width="100%" style="font-size:14px;">
+        <tr>
+          <td>Subtotal</td>
+          <td align="right">{{currency}}{{subtotal}}</td>
+        </tr>
+        <tr>
+          <td>Tax</td>
+          <td align="right">{{currency}}{{tax}}</td>
+        </tr>
+        <tr>
+          <td>Shipping</td>
+          <td align="right">{{currency}}{{shipping}}</td>
+        </tr>
+        <tr>
+          <td>Discount</td>
+          <td align="right">- {{currency}}{{discount}}</td>
+        </tr>
+        <tr>
+          <td style="padding-top:10px;"><strong>Total</strong></td>
+          <td align="right" style="padding-top:10px;"><strong>{{currency}}{{total}}</strong></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Shipping Address -->
+    <div style="background:#f9fafb; margin:0 30px 20px; padding:20px; border-radius:8px;">
+      <h4 style="margin-bottom:10px;">Shipping Address</h4>
+      <p style="margin:0; font-size:14px; color:#555;">
+        {{address}}
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <div style="background:#111; color:#aaa; text-align:center; padding:15px; font-size:12px;">
+      © {{year}} {{site_name}}. All rights reserved.
+    </div>
+
+  </div>
+
+</body>
+</html>
