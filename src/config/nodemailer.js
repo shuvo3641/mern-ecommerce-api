@@ -27,7 +27,18 @@ export const sendOtpMail = async (receiver, subject, text, html)=>{
             html
         })
     }catch(error){
-        console.error('Email Send Error: ', error)
+        // console.error('Email Send Error: ', error)
+
+        console.error("Message:", error.message);
+        console.error("Code:", error.code);
+        console.error("Command:", error.command);
+        console.error("Response:", error.response);
+        console.error("Response Code:", error.responseCode);
+        console.error("Address:", error.address);
+        console.error("Port:", error.port);
+        console.error("Syscall:", error.syscall);
+        console.error("Errno:", error.errno);
+        console.error("Stack:", error.stack);
     }
 }
 
