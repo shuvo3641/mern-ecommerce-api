@@ -14,6 +14,7 @@ const port = process.env.PORT || 5000
 const app = express()
 
 // Default Middlewares
+app.set("trust proxy", 1);
 app.use(express.urlencoded({extended: true}))
 app.use(express.json())
 app.use(cookieParser())
